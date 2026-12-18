@@ -1,6 +1,6 @@
 # hostack
 
-A personal, harness-neutral engineering skill stack for AI coding agents (Antigravity, Claude Code, Codex, Cursor).
+A personal, harness-neutral engineering skill stack for AI coding agents (Antigravity, Claude Code, Codex, MiniMax Code / `mcode`, Cursor).
 
 `hostack` combines:
 - **Evidence-first verification, playbooks, and 24 engineering principles** adapted from [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) (MIT), stripped of Cursor-only coupling.
@@ -22,11 +22,13 @@ cd ~/Developer/hostack
 ./install.sh
 ```
 
+`./install.sh` symlinks all `hostack` skills into `~/.agents/skills` and automatically links into every detected agent directory (`~/.claude/skills`, `~/.codex/skills`, `~/.minimax/skills`).
+
 Options:
-- `./install.sh --claude` — also symlink into `~/.claude/skills`
-- `./install.sh --codex` — also symlink into `~/.codex/skills`
+- `./install.sh --no-auto` — only link into `--target` (plus explicitly passed agent flags)
+- `./install.sh --claude` / `--codex` / `--mcode` — explicitly enable an agent target
 - `./install.sh --external` — install companion skill packs from `stack.json` via `npx skills`
-- `./install.sh --target /custom/path` — symlink into a custom directory
+- `./install.sh --target /custom/path` — override the primary target directory
 
 ## What's Inside
 

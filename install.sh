@@ -3,20 +3,25 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET_DIR="${HOSTACK_TARGET:-$HOME/.agents/skills}"
+AUTO_DETECT=true
 LINK_CLAUDE=false
 LINK_CODEX=false
+LINK_MCODE=false
 INSTALL_EXTERNAL=false
 
 usage() {
   cat <<EOF
 Usage: ./install.sh [options]
 
-Symlinks all skills in hostack/skills/ into \$HOSTACK_TARGET (default: ~/.agents/skills).
+Symlinks all skills in hostack/skills/ into ~/.agents/skills and any detected
+agent skill directories (~/.claude/skills, ~/.codex/skills, ~/.minimax/skills).
 
 Options:
-  --target <dir>     Override target skills directory (default: ~/.agents/skills)
-  --claude           Also symlink into ~/.claude/skills
-  --codex            Also symlink into ~/.codex/skills
+  --target <dir>     Override primary target directory (default: ~/.agents/skills)
+  --no-auto          Only link into --target (plus any explicitly requested agents)
+  --claude           Link into ~/.claude/skills (Claude Code)
+  --codex            Link into ~/.codex/skills (Codex)
+  --mcode            Link into ~/.minimax/skills (MiniMax Code / mcode)
   --external         Install external packs declared in stack.json via npx skills
   -h, --help         Show this help
 EOF
@@ -25,13 +30,21 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --target) TARGET_DIR="$2"; shift 2 ;;
+    --no-auto) AUTO_DETECT=false; shift ;;
     --claude) LINK_CLAUDE=true; shift ;;
     --codex) LINK_CODEX=true; shift ;;
+    --mcode) LINK_MCODE=true; shift ;;
     --external) INSTALL_EXTERNAL=true; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; usage; exit 1 ;;
   esac
 done
+
+if $AUTO_DETECT; then
+  [[ -d "$HOME/.claude" ]] && LINK_CLAUDE=true
+  [[ -d "$HOME/.codex" ]] && LINK_CODEX=true
+  [[ -d "$HOME/.minimax" ]] && LINK_MCODE=true
+fi
 
 link_into() {
   local dest="$1"
@@ -50,6 +63,7 @@ link_into() {
 link_into "$TARGET_DIR"
 $LINK_CLAUDE && link_into "$HOME/.claude/skills"
 $LINK_CODEX && link_into "$HOME/.codex/skills"
+$LINK_MCODE && link_into "$HOME/.minimax/skills"
 
 if $INSTALL_EXTERNAL; then
   echo "Installing external packs from stack.json..."
