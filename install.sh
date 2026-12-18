@@ -77,8 +77,25 @@ link_into() {
   fi
 }
 
+link_agents_into() {
+  local dest="$1"
+  mkdir -p "$dest"
+  local count=0
+  for agent_file in "$REPO_DIR"/agents/*.md; do
+    [[ -f "$agent_file" ]] || continue
+    local name
+    name="$(basename "$agent_file")"
+    ln -sfn "$agent_file" "$dest/$name"
+    count=$((count + 1))
+  done
+  echo "Linked $count hostack agents into $dest"
+}
+
 link_into "$TARGET_DIR"
-$LINK_CLAUDE && link_into "$HOME/.claude/skills"
+if $LINK_CLAUDE; then
+  link_into "$HOME/.claude/skills"
+  link_agents_into "$HOME/.claude/agents"
+fi
 $LINK_CODEX && link_into "$HOME/.codex/skills"
 $LINK_MCODE && link_into "$HOME/.minimax/skills"
 
