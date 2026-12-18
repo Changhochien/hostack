@@ -29,7 +29,7 @@ Core triggers:
 
 ## Principles
 
-Read the leaf skill (`../principle-<kebab-name>/SKILL.md`) in full for any principle you apply.
+Read the principle file (`../../principles/<kebab-name>.md`) in full for any principle you apply. Any `principle-<name>` reference in playbooks or sibling skills resolves to `../../principles/<name>.md`.
 
 **Core**
 

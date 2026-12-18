@@ -7,6 +7,24 @@ A personal, harness-neutral engineering skill stack for AI coding agents (Antigr
 - **Deep-module design, relentless grilling, vertical-slice TDD, and opt-in GitHub Issue planning** from [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT).
 - **A declarative companion manifest** ([`stack.json`](./stack.json)) for external frontend, browser, and orchestration packs (`impeccable`, `orca`, `chrome-devtools-plugin`, `modern-web-guidance-plugin`).
 
+## Architecture
+
+```text
+hostack/
+├── principles/          # 24 plain .md engineering principles (not top-level skills)
+├── agents/              # ho-agent.md, comment-sicko.md
+├── skills/              # 43 invokable skills in two visibility tiers
+│   ├── ho-mode/         # Tier 1 router + 22 playbooks (indexes ../../principles/)
+│   └── ...              # 8 auto-discoverable + 35 explicit/routed skills
+├── stack.json           # External companion packs
+└── install.sh           # Symlinks skills/* into all detected agent dirs & prunes stale links
+```
+
+* **Principles live in [`principles/`](./principles/), not `skills/`** — zero catalog bloat across every harness (including harnesses that don't hide `disable-model-invocation: true`), while `ho-mode` and standalone skills share one canonical copy via `../../principles/<name>.md`.
+* **Two visibility tiers inside `skills/`**:
+  * **Auto-discoverable (8):** `ho-mode`, `grilling`, `tdd`, `diagnosing-bugs`, `codebase-design`, `domain-modeling`, `research`, `writing-for-agents` — always visible to the model so agents reach for them proactively.
+  * **Explicit / routed (35, `disable-model-invocation: true`):** invoked via `/slash` command or triggered by `ho-mode` playbooks, keeping ambient prompt overhead near zero.
+
 ## Philosophy
 
 1. **Prove it works by running it.** Never stop at "it compiles." Prefer runtime repros, adversarial diff checks (`interrogate`), and explicit `blast-radius` proofs.
@@ -22,7 +40,7 @@ cd ~/Developer/hostack
 ./install.sh
 ```
 
-`./install.sh` symlinks all `hostack` skills into `~/.agents/skills` and automatically links into every detected agent directory (`~/.claude/skills`, `~/.codex/skills`, `~/.minimax/skills`).
+`./install.sh` symlinks all `hostack` skills into `~/.agents/skills`, automatically links into every detected agent directory (`~/.claude/skills`, `~/.codex/skills`, `~/.minimax/skills`), and prunes stale symlinks when skills are removed.
 
 Options:
 - `./install.sh --no-auto` — only link into `--target` (plus explicitly passed agent flags)
@@ -30,23 +48,19 @@ Options:
 - `./install.sh --external` — install companion skill packs from `stack.json` via `npx skills`
 - `./install.sh --target /custom/path` — override the primary target directory
 
-## What's Inside
-
-### Central Mode Router (`skills/ho-mode/`)
-Start non-trivial engineering work with `/ho-mode` (or instruct your agent to follow `skills/ho-mode/SKILL.md`). It selects from **22 playbooks** (`investigation`, `bug-fix`, `perf-issue`, `hillclimb`, `runtime-forensics`, `trace-forensics`, `feature`, `refactoring`, `prototype`, `visual-parity`, `authoring-a-skill`, `eval`, `babysit`, `shipping`, `autonomous-run`, `autopilot-full`, `autopilot-stack`, `session-pickup`, `pause-safely`, `multi-phase-plan`, `worktree-cleanup`, `opening-a-pr`) and indexes **24 leaf engineering principles** (`skills/principle-*/`).
-
-### Skills by Category (70 total)
+## Skills by Category (43 total)
 
 | Category | Skills |
 | --- | --- |
-| **Mode & Delegation** | `ho-mode`, `figure-it-out`, `arena`, `show-me-your-work`, `handoff` |
-| **Verification & Proof** | `interrogate`, `blast-radius`, `benchmark-checklist`, `create-verification-skill`, `maintain-verification-skill`, `code-review`, `tdd`, `diagnosing-bugs` |
-| **Formal Verification** | `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart` |
-| **Design & Architecture** | `grilling`, `architect`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `setup-ts-deep-modules`, `typescript-best-practices`, `implement` |
-| **Archaeology & Framing** | `how`, `why`, `recall`, `ketchup`, `teach`, `research`, `sharpen`, `reframe`, `in-your-own-words`, `bro` |
-| **Anti-Slop & Hygiene** | `correct`, `reflect`, `no-prose`, `no-comments`, `unslop`, `technical-writing`, `writing-for-agents` |
-| **GitHub Epics & Ops** | `to-tickets`, `wayfinder`, `wizard`, `setup-pre-commit`, `git-guardrails-claude-code` |
-| **Principles (24)** | `principle-*` (Core, Architecture, Verification, Delegation, Meta) |
+| **Mode & Delegation (5)** | `ho-mode`, `figure-it-out`, `arena`, `show-me-your-work`, `handoff` |
+| **Verification & Proof (8)** | `interrogate`, `blast-radius`, `benchmark-checklist`, `create-verification-skill`, `maintain-verification-skill`, `code-review`, `tdd`, `diagnosing-bugs` |
+| **Formal Verification (3)** | `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart` |
+| **Design & Architecture (7)** | `grilling`, `architect`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `setup-ts-deep-modules`, `typescript-best-practices` |
+| **Archaeology & Framing (8)** | `how`, `why`, `recall`, `ketchup`, `teach`, `research`, `sharpen`, `reframe` |
+| **Anti-Slop & Writing (7)** | `correct`, `reflect`, `no-prose`, `no-comments`, `unslop`, `technical-writing`, `writing-for-agents` |
+| **GitHub Epics & Ops (5)** | `to-tickets`, `wayfinder`, `wizard`, `setup-pre-commit`, `git-guardrails-claude-code` |
+
+Plus **24 engineering principles** in [`principles/`](./principles/) (Core, Architecture, Verification, Delegation, Meta).
 
 ### Companion External Packs ([`stack.json`](./stack.json))
 Managed separately from `hostack/skills/` so upstream updates stay clean:

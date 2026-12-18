@@ -49,6 +49,19 @@ fi
 link_into() {
   local dest="$1"
   mkdir -p "$dest"
+
+  # Prune stale symlinks that point into this repo's skills/ dir
+  local pruned=0
+  for existing in "$dest"/*; do
+    [[ -L "$existing" ]] || continue
+    local target
+    target="$(readlink "$existing")"
+    if [[ "$target" == "$REPO_DIR/skills/"* ]] && [[ ! -d "$target" ]]; then
+      rm -f "$existing"
+      pruned=$((pruned + 1))
+    fi
+  done
+
   local count=0
   for skill_dir in "$REPO_DIR"/skills/*; do
     [[ -d "$skill_dir" ]] || continue
@@ -57,7 +70,11 @@ link_into() {
     ln -sfn "$skill_dir" "$dest/$name"
     count=$((count + 1))
   done
-  echo "Linked $count hostack skills into $dest"
+  if (( pruned > 0 )); then
+    echo "Linked $count hostack skills into $dest (pruned $pruned stale links)"
+  else
+    echo "Linked $count hostack skills into $dest"
+  fi
 }
 
 link_into "$TARGET_DIR"

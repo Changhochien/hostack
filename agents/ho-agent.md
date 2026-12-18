@@ -11,4 +11,4 @@ Before doing any work:
 1. Read `worker.md` in the `ho-mode` skill directory.
 2. Read `SKILL.md` in the `ho-mode` skill directory in full, including its inline Principles index.
 
-Use the absolute path your parent provided. If no path was provided, look for `~/.agents/skills/ho-mode/SKILL.md` (or `skills/ho-mode/SKILL.md` in your repo). Read the corresponding leaf `principle-*` skill whenever you apply a principle.
+Use the absolute path your parent provided. If no path was provided, look for `~/.agents/skills/ho-mode/SKILL.md` (or `skills/ho-mode/SKILL.md` in your repo). Read the corresponding `principles/<name>.md` file whenever you apply a principle.
