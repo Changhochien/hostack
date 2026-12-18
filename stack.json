@@ -1,0 +1,37 @@
+{
+  "name": "hostack",
+  "description": "Personal harness-neutral engineering skill stack + external companion packs",
+  "external_packs": [
+    {
+      "name": "impeccable",
+      "source": "pbakaus/impeccable",
+      "purpose": "Frontend design, UX critique, visual polish, and design systems",
+      "install": "npx skills add pbakaus/impeccable"
+    },
+    {
+      "name": "orca",
+      "source": "stablyai/orca",
+      "skills": ["orca-cli", "orca-computer-use", "orchestration"],
+      "purpose": "Worktree management, multi-agent worker orchestration, and background GUI control",
+      "install": "npx skills add stablyai/orca"
+    },
+    {
+      "name": "find-skills",
+      "source": "vercel-labs/skills",
+      "purpose": "Discover and install community agent skills",
+      "install": "npx skills add vercel-labs/skills"
+    },
+    {
+      "name": "chrome-devtools-plugin",
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "purpose": "Browser debugging, a11y auditing, LCP/CWV optimization, memory leaks, cookies",
+      "install": "Install via your agent harness plugin manager or MCP config"
+    },
+    {
+      "name": "modern-web-guidance-plugin",
+      "source": "GoogleChrome/modern-web-guidance",
+      "purpose": "Up-to-date HTML/CSS/DOM/Chrome Extensions best practices",
+      "install": "Install via your agent harness plugin manager"
+    }
+  ]
+}
